@@ -3,9 +3,9 @@
 <ViewCell xmlns="http://xamarin.com/schemas/2014/forms"
           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
           x:Class="Readit.Views.CommentViewCell">
-    <StackLayout Orientation="Horizontal" Padding="16,8" Spacing="8">
+    <StackLayout Orientation="Horizontal" Padding="16,8">
         <StackLayout x:Name="Content" Orientation="Vertical" HorizontalOptions="FillAndExpand">
-            <StackLayout Orientation="Horizontal" Spacing="5">
+            <StackLayout Orientation="Horizontal">
                 <Label FontSize="Micro" Text="by" TextColor="Gray" />
                 <Label FontSize="Micro" x:Name="Author" TextColor="Gray" />
                 <Label FontSize="Micro" x:Name="TimeSincePosted" TextColor="Gray" />

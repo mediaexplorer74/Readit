@@ -1,4 +1,4 @@
-## Readit v1.3.0-alpha
+## Readit v1.5.0 -- master branch
 My attempt to assemble lite (minimal) version of famous "Readit" W8.1/W10M app.
 
 I prepared to Reddit API "switch off", hehe :)
@@ -8,7 +8,7 @@ I prepared to Reddit API "switch off", hehe :)
 
 ## What's new? 
 -  Improved main page ("posts view")
-- "Reddit Details mode" (Author's post, Comments)
+-  Renovated "Reddit Details mode" (Author's post scrolling, and some last Comments added)
 
 ## Tech. details
 - AppType: UWP; Android; iOS

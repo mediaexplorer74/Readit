@@ -8,7 +8,7 @@ I prepared to Reddit API "switch off", hehe :)
 
 ## Screenshots
 ![Win11Lite](Images/sshot01.png)
-![Win11Lite](Images/sshot01.png)
+![Win11Lite](Images/sshot02.png)
 
 ## What's new? 
 -  Improved main page ("posts view")
@@ -32,7 +32,7 @@ I prepared to Reddit API "switch off", hehe :)
 - https://github.com/CometDog
 
 ## ..
-As is. No support. Educationa purpoces only. DIY!
+As is. No support. Educational purposes only. DIY!
 
 ## .
 [m][e] Nov, 27 2025

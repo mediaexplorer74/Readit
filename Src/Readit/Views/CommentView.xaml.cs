@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Readit.Contracts;
@@ -137,6 +138,67 @@ namespace Readit.Views
             PostTitle.Text = post.Title;
             PostAuthor.Text = $"by {post.Author}";
             PostBody.Text = string.IsNullOrWhiteSpace(post.Selftext) ? "No text content" : post.Selftext;
+            
+            // Try to find and display images from the post
+            DisplayPostImages(post);
+        }
+        
+        private void DisplayPostImages(PostsCommentModel post)
+        {
+            // Clear any existing images
+            PostImages.Children.Clear();
+            
+            // First, try to get images from the post's preview data (if available)
+            // Since PostsCommentModel doesn't have preview field directly,
+            // we'll try to extract image URLs from the post's URL or body
+            
+            bool hasImages = false;
+            
+            // Check if the post URL itself is an image
+            if (!string.IsNullOrEmpty(post.Url))
+            {
+                string postUrl = post.Url;
+                if (IsImageUrl(postUrl))
+                {
+                    var image = new Image
+                    {
+                        Source = ImageSource.FromUri(new Uri(postUrl)),
+                        Aspect = Aspect.AspectFit,
+                        HorizontalOptions = LayoutOptions.FillAndExpand,
+                        HeightRequest = 300 // Limit height for mobile display
+                    };
+                    
+                    PostImages.Children.Add(image);
+                    hasImages = true;
+                }
+                // Special handling for Reddit image posts (i.redd.it)
+                else if (postUrl.Contains("i.redd.it"))
+                {
+                    var image = new Image
+                    {
+                        Source = ImageSource.FromUri(new Uri(postUrl)),
+                        Aspect = Aspect.AspectFit,
+                        HorizontalOptions = LayoutOptions.FillAndExpand,
+                        HeightRequest = 300 // Limit height for mobile display
+                    };
+                    
+                    PostImages.Children.Add(image);
+                    hasImages = true;
+                }
+            }
+            
+            // Update visibility based on whether we have images
+            PostImages.IsVisible = hasImages;
+        }
+        
+        private bool IsImageUrl(string url)
+        {
+            if (string.IsNullOrEmpty(url)) return false;
+            
+            url = url.ToLower();
+            return url.EndsWith(".jpg") || url.EndsWith(".jpeg") ||
+                   url.EndsWith(".png") || url.EndsWith(".gif") ||
+                   url.EndsWith(".bmp") || url.EndsWith(".webp");
         }
     }
 }

@@ -10,19 +10,24 @@
     </ContentPage.ToolbarItems>
 
     <ContentPage.Content>
-        <StackLayout>
-            <StackLayout x:Name="PostHeader" Padding="16, 12" Spacing="6" BackgroundColor="#f0f0f0">
-                <Label FontSize="Medium" x:Name="PostTitle" FontAttributes="Bold" />
-                <Label FontSize="Small" x:Name="PostAuthor" />
-                <Label FontSize="Small" x:Name="PostBody" LineBreakMode="WordWrap" />
+        <ScrollView>
+            <StackLayout>
+                <StackLayout x:Name="PostImages" Orientation="Vertical" Spacing="10" Margin="0,0,0,10" />
+                <Frame x:Name="PostHeader" Padding="16, 12" BackgroundColor="#f0f0f0" HasShadow="False" Margin="0,0,0,10">
+                    <StackLayout>
+                        <Label FontSize="Medium" x:Name="PostTitle" FontAttributes="Bold" />
+                        <Label FontSize="Small" x:Name="PostAuthor" />
+                        <Label FontSize="Small" x:Name="PostBody" LineBreakMode="WordWrap" />
+                    </StackLayout>
+                </Frame>
+                <ListView x:Name="CommentListView" VerticalOptions="FillAndExpand" HasUnevenRows="true">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <views:CommentViewCell />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
             </StackLayout>
-            <ListView x:Name="CommentListView" VerticalOptions="FillAndExpand" HasUnevenRows="true" Margin="0,10,0,0">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <views:CommentViewCell />
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </StackLayout>
+        </ScrollView>
     </ContentPage.Content>
 </ContentPage>

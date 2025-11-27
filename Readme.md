@@ -1,14 +1,18 @@
-## Readit v1.3.0-alpha
+## Readit v1.5.1 -- dev branch
+
+![](/Images/logo.png)
+
 My attempt to assemble lite (minimal) version of famous "Readit" W8.1/W10M app.
 
 I prepared to Reddit API "switch off", hehe :)
 
 ## Screenshots
-![Lumia 640XL 1](Images/shot3.png)
+![Win11Lite](Images/sshot01.png)
+![Win11Lite](Images/sshot01.png)
 
 ## What's new? 
 -  Improved main page ("posts view")
-- "Reddit Details mode" (Author's post, Comments)
+-  Renovated "Reddit Details mode" (Author's post scrolling, and single Picture + Comments added)
 
 ## Tech. details
 - AppType: UWP; Android; iOS
@@ -21,14 +25,17 @@ I prepared to Reddit API "switch off", hehe :)
 ## TODO
 - Background post topics updates + notifications
 - "Favorites" storing, app settings, caching... idk :)
+- Fix "picture gallery" displaying bug (at now, if 2 or more pictures, then no pic !)
 
 ## References
 - https://github.com/CometDog/Readit
 - https://github.com/CometDog
 
 ## ..
-As is. No support. DIY
+As is. No support. Educationa purpoces only. DIY!
 
 ## .
-[m][e] Nov, 19 2025
+[m][e] Nov, 27 2025
+
+![](/Images/footer.png)
 

@@ -14,10 +14,13 @@
             <StackLayout>
                 <StackLayout x:Name="PostImages" Orientation="Vertical" Spacing="10" Margin="0,0,0,10" />
                 <Frame x:Name="PostHeader" Padding="16, 12" BackgroundColor="#f0f0f0" HasShadow="False" Margin="0,0,0,10">
-                    <StackLayout>
-                        <Label FontSize="Medium" x:Name="PostTitle" FontAttributes="Bold" />
-                        <Label FontSize="Small" x:Name="PostAuthor" />
-                        <Label FontSize="Small" x:Name="PostBody" LineBreakMode="WordWrap" />
+                    <StackLayout Orientation="Horizontal">
+                        <StackLayout Orientation="Vertical" HorizontalOptions="FillAndExpand">
+                            <Label FontSize="Medium" x:Name="PostTitle" FontAttributes="Bold" />
+                            <Label FontSize="Small" x:Name="PostAuthor" />
+                            <Label FontSize="Small" x:Name="PostBody" LineBreakMode="WordWrap" />
+                        </StackLayout>
+                        <Image IsVisible="false" WidthRequest="50" HeightRequest="50" x:Name="PostThumbnail" HorizontalOptions="End" />
                     </StackLayout>
                 </Frame>
                 <ListView x:Name="CommentListView" VerticalOptions="FillAndExpand" HasUnevenRows="true">

@@ -1,4 +1,4 @@
-## Readit v1.5.1 -- dev branch
+## Readit v1.5.2 -- dev branch
 
 ![](/Images/logo.png)
 
@@ -11,6 +11,7 @@ I prepared to Reddit API "switch off", hehe :)
 ![Win11Lite](Images/sshot02.png)
 
 ## What's new? 
+- Some image preview experimentations (Main page, and Details page... or Posts View & CommentsView)
 -  Improved main page ("posts view")
 -  Renovated "Reddit Details mode" (Author's post scrolling, and single Picture + Comments added)
 
@@ -35,7 +36,7 @@ I prepared to Reddit API "switch off", hehe :)
 As is. No support. Educational purposes only. DIY!
 
 ## .
-[m][e] Nov, 27 2025
+[m][e] Nov, 29 2025
 
 ![](/Images/footer.png)
 

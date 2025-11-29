@@ -48,5 +48,11 @@ namespace Readit.Models
 
         [JsonProperty(PropertyName = "url")]
         public string Url { get; set; }
+
+        [JsonProperty(PropertyName = "thumbnail")]
+        public string Thumbnail { get; set; }
+
+        [JsonProperty(PropertyName = "preview")]
+        public SubredditPreviewModel Preview { get; set; }
     }
 }

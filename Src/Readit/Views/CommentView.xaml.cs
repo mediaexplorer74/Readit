@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using Readit.Contracts;
 using Readit.Models;
 using Readit.Navigators;
@@ -139,6 +140,35 @@ namespace Readit.Views
             PostAuthor.Text = $"by {post.Author}";
             PostBody.Text = string.IsNullOrWhiteSpace(post.Selftext) ? "No text content" : post.Selftext;
             
+            // Set thumbnail if available (similar to PostViewCell logic)
+            if (!string.IsNullOrEmpty(post.Thumbnail) && post.Thumbnail != "" && 
+                post.Thumbnail != "default" && post.Thumbnail != "nsfw")
+            {
+                PostThumbnail.IsVisible = true;
+                
+                try
+                {
+                    PostThumbnail.Source = ImageSource.FromUri(new Uri(post.Thumbnail));
+                    
+                    // Add tap gesture to open the post URL
+                    string url = post.Url?.Replace("&", "&") ?? 
+                                post.Preview?.Images?.FirstOrDefault()?.Source?.Url?.Replace("&", "&") ?? 
+                                post.Url;
+                    
+                    if (!string.IsNullOrEmpty(url))
+                    {
+                        var gesture = new TapGestureRecognizer();
+                        gesture.Tapped += (sender, eventArgs) => Device.OpenUri(new Uri(url));
+                        PostThumbnail.GestureRecognizers.Add(gesture);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"[ex] Error setting post thumbnail: {ex.Message}");
+                    PostThumbnail.IsVisible = false;
+                }
+            }
+            
             // Try to find and display images from the post
             DisplayPostImages(post);
         }
@@ -148,42 +178,82 @@ namespace Readit.Views
             // Clear any existing images
             PostImages.Children.Clear();
             
-            // First, try to get images from the post's preview data (if available)
-            // Since PostsCommentModel doesn't have preview field directly,
-            // we'll try to extract image URLs from the post's URL or body
-            
             bool hasImages = false;
             
-            // Check if the post URL itself is an image
-            if (!string.IsNullOrEmpty(post.Url))
+            // First try to use preview images (higher quality)
+            if (post.Preview?.Images != null && post.Preview.Images.Count > 0)
             {
-                string postUrl = post.Url;
-                if (IsImageUrl(postUrl))
+                foreach (var previewImage in post.Preview.Images)
+                {
+                    if (previewImage.Source?.Url != null)
+                    {
+                        try
+                        {
+                            var image = new Image
+                            {
+                                Source = ImageSource.FromUri(new Uri(previewImage.Source.Url.Replace("&", "&"))),
+                                Aspect = Aspect.AspectFit,
+                                HorizontalOptions = LayoutOptions.FillAndExpand,
+                                HeightRequest = 300
+                            };
+                            
+                            PostImages.Children.Add(image);
+                            hasImages = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"[ex] Error loading preview image: {ex.Message}");
+                        }
+                    }
+                }
+            }
+            
+            // If no preview images, try thumbnail
+            if (!hasImages && !string.IsNullOrEmpty(post.Thumbnail) && 
+                post.Thumbnail != "" && post.Thumbnail != "default" && post.Thumbnail != "nsfw")
+            {
+                try
                 {
                     var image = new Image
                     {
-                        Source = ImageSource.FromUri(new Uri(postUrl)),
+                        Source = ImageSource.FromUri(new Uri(post.Thumbnail)),
                         Aspect = Aspect.AspectFit,
                         HorizontalOptions = LayoutOptions.FillAndExpand,
-                        HeightRequest = 300 // Limit height for mobile display
+                        HeightRequest = 300
                     };
                     
                     PostImages.Children.Add(image);
                     hasImages = true;
                 }
-                // Special handling for Reddit image posts (i.redd.it)
-                else if (postUrl.Contains("i.redd.it"))
+                catch (Exception ex)
                 {
-                    var image = new Image
+                    System.Diagnostics.Debug.WriteLine($"[ex] Error loading thumbnail: {ex.Message}");
+                }
+            }
+            
+            // If still no images, try direct URL checking (fallback)
+            if (!hasImages && !string.IsNullOrEmpty(post.Url))
+            {
+                string postUrl = post.Url;
+                if (IsImageUrl(postUrl) || postUrl.Contains("i.redd.it"))
+                {
+                    try
                     {
-                        Source = ImageSource.FromUri(new Uri(postUrl)),
-                        Aspect = Aspect.AspectFit,
-                        HorizontalOptions = LayoutOptions.FillAndExpand,
-                        HeightRequest = 300 // Limit height for mobile display
-                    };
-                    
-                    PostImages.Children.Add(image);
-                    hasImages = true;
+                        var image = new Image
+                        {
+                            Source = ImageSource.FromUri(new Uri(postUrl)),
+                            Aspect = Aspect.AspectFit,
+                            HorizontalOptions = LayoutOptions.FillAndExpand,
+                            HeightRequest = 300
+                        };
+                        
+                        PostImages.Children.Add(image);
+                        hasImages = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"[ex] Error loading URL image: {ex.Message}");
+                    }
                 }
             }
             
